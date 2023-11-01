@@ -18,8 +18,7 @@ def get_overhangs_list(length) -> list:
         # print(matrix_rotation_tracker)
 
     if unique_elements_check(all_overhangs):
-        write_to_json(str(length), all_overhangs)
-        return all_overhangs
+        return (str(length), all_overhangs)
     
     return []
 
@@ -80,7 +79,9 @@ def write_to_json(key:str, value, type="unfiltered") -> None:
     return
 
 def main() -> None:
-    output = get_overhangs_list(4)
+    length, output = get_overhangs_list(4)
+    write_to_json(length, output)
+
     print(output)
     print(len(output))
     return
