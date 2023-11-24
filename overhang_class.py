@@ -30,7 +30,7 @@ class Overhang(Primer):
     
     
 def main():
-    test = Overhang("tggga")
+    test = Overhang("atat")
     print(test)
     # print(test.name)
     print(f"length: {test.length}")

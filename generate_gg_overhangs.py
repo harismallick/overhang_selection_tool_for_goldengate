@@ -75,7 +75,7 @@ def write_to_json(key:str, value, type="unfiltered") -> None:
 
         json_object["overhangs"][key][type] = value
 
-        json.dump(json_object, file, indent=3)
+        json.dump(json_object, file, indent=4)
     return
 
 def main() -> None:
