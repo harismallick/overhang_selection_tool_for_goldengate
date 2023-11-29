@@ -64,16 +64,16 @@ def unique_elements_check(array: list) -> bool:
     
     return False
 
-def write_to_json(key:str, value, type="unfiltered") -> None:
+def write_to_json(key, value, type="unfiltered") -> None:
     path = "./metadata/igap_meta.json"
     with open(path, 'r') as file:
         json_object = json.load(file)
 
     with open(path, 'w') as file:
-        if key not in json_object["overhangs"].keys():
-            json_object["overhangs"][key] = dict()
+        if str(key) not in json_object["overhangs"].keys():
+            json_object["overhangs"][str(key)] = dict()
 
-        json_object["overhangs"][key][type] = value
+        json_object["overhangs"][str(key)][type] = value
 
         json.dump(json_object, file, indent=4)
     return

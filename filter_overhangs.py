@@ -1,4 +1,5 @@
 import json
+from generate_gg_overhangs import write_to_json
 from overhang_class import Overhang
 
 def filter_conditions_to_json(path: str, conditions: dict) -> None:
@@ -66,15 +67,16 @@ def create_filtered_overhangs(oh_length: int, oh_json_path, **kwargs)-> list:
 
 def main():
     path = "./metadata/igap_meta.json"
-    filter_conditions = {
-        "gcPercentLow": 40,
-        "gcPercentHigh": 80,
-        "isPalindrome": False,
-        "homopolymerMax": 75
-    }
-    filter_conditions_to_json(path, filter_conditions)
-    print("Filter conditions added to json file.")
-    create_filtered_overhangs(5, path)
+    # filter_conditions = {
+    #     "gcPercentLow": 40,
+    #     "gcPercentHigh": 80,
+    #     "isPalindrome": False,
+    #     "homopolymerMax": 75
+    # }
+    # filter_conditions_to_json(path, filter_conditions)
+    # print("Filter conditions added to json file.")
+    filtered_data = create_filtered_overhangs(4, path)
+    write_to_json(4, filtered_data, type="filtered")
 
     return
 
